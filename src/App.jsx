@@ -93,14 +93,15 @@ const experiences = [
 
 const blogs = [
   {
-    title: 'HoneyIntel',
-    preview: 'A technical write-up on building and operating an SSH honeypot, enriching attacker data, and turning raw sessions into threat intelligence.',
-    tag: 'threat-intel',
-  },
-  {
     title: 'DNS Cache Poisoning Lab',
     preview: 'A walkthrough of the DNS cache poisoning lab, including attack setup, spoofed responses, BIND9 behavior, and packet-level analysis.',
     tag: 'network-security',
+    href: 'https://medium.com/@pramithkiran02/poisoning-a-dns-cache-why-the-easy-version-hides-the-hard-one-770e0ef0b3ad?postPublishedType=repub',
+  },
+  {
+    title: 'HoneyIntel',
+    preview: 'A technical write-up on building and operating an SSH honeypot, enriching attacker data, and turning raw sessions into threat intelligence.',
+    tag: 'threat-intel',
   },
 ];
 
@@ -785,7 +786,13 @@ function Blog() {
                 <p className="text-xs leading-6 text-text2">{blog.preview}</p>
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-sm border border-borderc bg-[var(--tag-bg)] px-2 py-0.5 font-mono text-[10px] text-text2">{blog.tag}</span>
-                  <span className="font-mono text-[11px] text-text underline underline-offset-4">coming soon</span>
+                  {blog.href ? (
+                    <a href={blog.href} target="_blank" rel="noopener" className="font-mono text-[11px] text-text underline underline-offset-4">
+                      read on Medium
+                    </a>
+                  ) : (
+                    <span className="font-mono text-[11px] text-text underline underline-offset-4">coming soon</span>
+                  )}
                 </div>
               </div>
             </div>
@@ -806,7 +813,7 @@ function Contact() {
           <p className="max-w-[620px] text-[13px] leading-7 text-text2">Open to SOC analyst, threat intelligence, and security engineering roles. Feel free to reach out.</p>
         </div>
         <div className="grid grid-cols-3 gap-3 max-[760px]:grid-cols-1">
-          <ContactCard href="mailto:pramith@pramithkiran.in" icon={<IconMail size={16} />} label="email" value="pramith@pramithkiran.in" />
+          <ContactCard href="mailto:pgovindaredd@umass.edu" icon={<IconMail size={16} />} label="email" value="pgovindaredd@umass.edu" />
           <ContactCard href="https://github.com/Pramith08" icon={<IconBrandGithub size={16} />} label="github" value="github.com/Pramith08" />
           <ContactCard href="https://linkedin.com/in/pramithkiran" icon={<IconBrandLinkedin size={16} />} label="linkedin" value="linkedin.com/in/pramithkiran" />
         </div>
