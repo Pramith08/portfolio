@@ -777,27 +777,30 @@ function Blog() {
       <SectionHeader number="03" title="blog" />
       <p className="mb-6 text-sm leading-6 text-text2">Planned write-ups, deep dives, and technical notes.</p>
       <div className="relative pl-[var(--rail-pad)] [--dot-size:16px] [--rail-pad:clamp(42px,4vw,54px)] [--rail-x:16px] before:absolute before:bottom-6 before:left-[var(--rail-x)] before:top-6 before:w-0.5 before:rounded-full before:bg-gradient-to-b before:from-text3 before:to-borderc before:opacity-75 after:absolute after:left-[calc(var(--rail-x)-3px)] after:top-6 after:size-2 after:rounded-full after:bg-accent after:shadow-[0_0_0_4px_var(--bg)]">
-        {blogs.map((blog) => (
-          <div key={blog.title} className="relative mb-5 last:mb-0">
-            <TimelineDot active />
-            <div className="flex cursor-pointer items-start gap-[clamp(12px,2vw,20px)] rounded-lg border border-borderc bg-bg2 px-[clamp(14px,2.5vw,22px)] py-[clamp(14px,2.5vw,18px)] transition hover:-translate-y-px hover:border-text3 hover:bg-bg3">
-              <div className="min-w-0 flex-1">
+        {blogs.map((blog) => {
+          const Card = blog.href ? 'a' : 'div';
+
+          return (
+            <div key={blog.title} className="relative mb-5 last:mb-0">
+              <TimelineDot active />
+              <Card
+                href={blog.href}
+                target={blog.href ? '_blank' : undefined}
+                rel={blog.href ? 'noopener' : undefined}
+                className="block rounded-lg border border-borderc bg-bg2 px-[clamp(14px,2.5vw,22px)] py-[clamp(14px,2.5vw,18px)] no-underline transition hover:-translate-y-px hover:border-text3 hover:bg-bg3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
                 <div className="mb-1 text-sm font-medium leading-5 text-text">{blog.title}</div>
                 <p className="text-xs leading-6 text-text2">{blog.preview}</p>
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-sm border border-borderc bg-[var(--tag-bg)] px-2 py-0.5 font-mono text-[10px] text-text2">{blog.tag}</span>
-                  {blog.href ? (
-                    <a href={blog.href} target="_blank" rel="noopener" className="font-mono text-[11px] text-text underline underline-offset-4">
-                      read on Medium
-                    </a>
-                  ) : (
-                    <span className="font-mono text-[11px] text-text underline underline-offset-4">coming soon</span>
-                  )}
+                  <span className="font-mono text-[11px] text-text underline underline-offset-4">
+                    {blog.href ? 'read on Medium' : 'coming soon'}
+                  </span>
                 </div>
-              </div>
+              </Card>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
